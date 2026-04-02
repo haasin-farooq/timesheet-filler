@@ -27,8 +27,8 @@ def parse_notes(filepath: str, hours_per_day: float = 8) -> list[TimesheetEntry]
     current_date: str | None = None
     day_tickets: list[str] = []
 
-    # Matches date lines like "01.04.2026 (Wednesday)"
-    date_pattern = re.compile(r"^(\d{2})\.(\d{2})\.(\d{4})\s*\(")
+    # Matches date lines like "01.04.2026 (Wednesday)" or just "01.04.2026"
+    date_pattern = re.compile(r"^(\d{2})\.(\d{2})\.(\d{4})")
     # Finds ticket keys anywhere in a line (e.g. PROJ-101, TEAM-202)
     ticket_pattern = re.compile(r"([A-Z][A-Z0-9]+-\d+)")
 
